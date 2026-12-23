@@ -15,7 +15,7 @@
       else { p.a = from / total; from += p.len; p.z = from / total; }
       if (!still) p.el.style.strokeDasharray = `${p.len} ${p.len + 80}`;
     });
-    return { svg, paths, now: 0, mode: svg.dataset.draw, dur: +svg.dataset.dur };
+    return { svg, paths, now: 0, mode: svg.dataset.draw, dur: +svg.dataset.dur, marks: $$('[data-at]', svg.parentNode) };
   });
   const draw = (line, t) => line.paths.forEach(p => {
     const k = clamp((t - p.a) / (p.z - p.a));
@@ -49,8 +49,8 @@
     });
   };
   if (!still) {
-    $$('.steps li h3').forEach(h => { const s = document.createElement('span'); s.append(h.lastChild); h.append(s); });
-    $$('h1,h2[data-in],.lead,.sub,.hero-text>p,.card-text strong,.card-text>span,.steps li h3>span,.steps li p,.a p')
+    $$('.steps li h3,.stairs li h3').forEach(h => { const s = document.createElement('span'); s.append(h.lastChild); h.append(s); });
+    $$('h1,h2[data-in],.lead,.sub,.hero-text>p,.card-text strong,.card-text>span,.steps li h3>span,.steps li p,.a p,.door-t h3,.door-t p,.stairs li h3>span,.stairs li p')
       .forEach(el => { wrap(el, 'w', /(\s+)/); el.classList.add('sp'); });
     $$('.big bdi,.callcard bdi').forEach(el => { el.parentNode.setAttribute('aria-label', el.textContent); wrap(el, 'dg', ''); });
   }
@@ -67,6 +67,8 @@
   const show = el => el.classList.add('in');
   $$('.country').forEach((c, i) => c.style.setProperty('--i', i));
   see($$('[data-in],[data-card],.steps li,.qs'), show, { rootMargin: '0px 0px -14% 0px' });
+
+  see($$('[data-door]'), show, { threshold: .4 });
 
   const start = () => { $('.hero').classList.add('ready'); if (!still) play(lines[0]); };
   const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
@@ -101,11 +103,12 @@
     if (!still) {
       scrub.forEach(l => {
         const r = l.svg.getBoundingClientRect();
-        const wave = l.svg.closest('.steps');
-        const goal = wave ? clamp((vh * .7 - r.top - r.height * .2) / (r.height * .5)) : clamp((vh * .82 - r.top) / (r.height * .92));
+        const wave = l.svg.closest('.steps'), { from, span } = l.svg.dataset;
+        const goal = from ? clamp((vh * from - r.top) / (vh * span)) : wave ? clamp((vh * .7 - r.top - r.height * .2) / (r.height * .5)) : clamp((vh * .82 - r.top) / (r.height * .92));
         l.now += (goal - l.now) * .14;
         if (Math.abs(goal - l.now) > .0008) moving = true; else l.now = goal;
         draw(l, l.now);
+        l.marks.forEach(m => { if (l.now >= m.dataset.at - .004) show(m); });
       });
       cx += (mx - cx) * .08; cy += (my - cy) * .08;
       if (Math.abs(mx - cx) + Math.abs(my - cy) > .004) moving = true;
@@ -130,8 +133,9 @@
   const kick = () => { if (!busy) { busy = true; requestAnimationFrame(frame); } };
   addEventListener('scroll', kick, { passive: true });
   addEventListener('resize', kick);
-  $('.steps').addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; kick(); });
-  $('.steps').addEventListener('pointerleave', () => { mx = my = 0; kick(); });
+  const table = $('.steps');
+  if (table) table.addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; kick(); });
+  if (table) table.addEventListener('pointerleave', () => { mx = my = 0; kick(); });
   kick();
 
   /* ---- Flags: real cloth movement, drawn row by row ---- */
