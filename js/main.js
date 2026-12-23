@@ -55,7 +55,7 @@
     $$('.big bdi,.callcard bdi').forEach(el => { el.parentNode.setAttribute('aria-label', el.textContent); wrap(el, 'dg', ''); });
   }
   $$('.q').forEach((q, i) => q.style.setProperty('--n', i));
-  $$('.nav nav a').forEach((a, i) => a.style.setProperty('--n', i));
+  $$('.nav nav>*').forEach((a, i) => a.style.setProperty('--n', i));
 
   /* ---- Reveal once, when scrolled into view ---- */
   const see = (els, fn, opt) => {
@@ -84,7 +84,7 @@
 
   /* ---- Scroll-linked motion ---- */
   const nav = $('#nav'), objs = $$('[data-obj]'), wins = $$('.win img'), scrub = lines.filter(l => l.mode === 'scrub');
-  const spies = $$('[data-spy]'), links = $$('.nav nav a');
+  const spies = $$('[data-spy]'), links = $$('.nav nav>a'), menus = $$('.dd');
   let lastY = scrollY, busy = false, mx = 0, my = 0, cx = 0, cy = 0;
 
   const frame = () => {
@@ -95,10 +95,11 @@
     let cur = spies[0];
     spies.forEach(s => { if (s.getBoundingClientRect().top < vh * .45) cur = s; });
     links.forEach(a => {
-      const on = a.hash === '#' + cur.id;
+      const on = (a.dataset.for || a.hash.slice(1)) === cur.id;
       a.classList.toggle('on', on);
       on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
     });
+    menus.forEach(d => d.classList.toggle('on', d.dataset.for.split(' ').includes(cur.id)));
     startLines(vh);
     if (!still) {
       scrub.forEach(l => {
@@ -186,7 +187,7 @@
     const open = !btn.closest('.q').classList.contains('open');
     $$('.q').forEach(q => { const o = open && q.contains(btn); q.classList.toggle('open', o); $('button', q).setAttribute('aria-expanded', o); });
   }));
-  $('a[href="#q5"]').addEventListener('click', e => { e.preventDefault(); const b = $('#q5'); if (b.getAttribute('aria-expanded') !== 'true') b.click(); $('#faq').scrollIntoView(); });
+  $('a[href="#q5"]')?.addEventListener('click', e => { e.preventDefault(); const b = $('#q5'); if (b.getAttribute('aria-expanded') !== 'true') b.click(); $('#faq').scrollIntoView(); });
 
   /* ---- Choices made higher on the page arrive in the request form ---- */
   const req = $('#req'), finder = $('#finder');
@@ -201,6 +202,12 @@
   job.addEventListener('change', match); match();
   finder.addEventListener('submit', e => {
     e.preventDefault();
+    if (finder.dataset.go) {
+      const u = new URLSearchParams({ type: 'estqdam', job: { 'عاملة منزلية': 1, 'سائق خاص': 5, 'عمالة رجالية': 7 }[job.value], nationality_id: { 'الفلبين': 174, 'إثيوبيا': 300, 'الهند': 100, 'باكستان': 299 }[country.value] });
+      if (exp.selectedIndex) u.set('experience_status', exp.selectedIndex === 1 ? 'has_experience' : 'no_experience');
+      location.href = finder.dataset.go + '?' + u;
+      return;
+    }
     req.elements.service.value = 'استقدام عمالة';
     req.elements.country.value = country.value;
     req.elements.msg.value = `أرغب في السير الذاتية: ${job.value}، ${country.value}، ${exp.value}.`;

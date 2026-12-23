@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600&family=Readex+Pro:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=6">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -21,10 +21,24 @@
   <div class="nav-in">
     <a class="logo" href="#home" aria-label="آل نمر للاستقدام، الرئيسية"><img src="assets/logo/mark.svg" alt="" width="112" height="52"></a>
     <nav aria-label="القائمة الرئيسية">
-      <a href="#home" class="on">الرئيسية</a><a href="#services">خدماتنا</a><a href="#countries">دول الاستقدام</a><a href="#steps">خطوات الاستقدام</a><a href="#about">من نحن</a><a href="#faq">الأسئلة الشائعة</a><a href="#contact">تواصل معنا</a>
+      <a href="#home" data-for="home">الرئيسية</a>
+      <div class="dd" data-for="services"><button type="button" aria-expanded="false" aria-controls="dd-p">خدماتنا<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button><div class="dd-p" id="dd-p"><div class="dd-g">
+        <a class="dd-estqdam" href="workers.html?type=estqdam"><span class="dd-i"><img src="assets/img/cut-recruitment.webp" alt="" width="1024" height="1536"></span><b>استقدام عمالة</b><small>اختر السيرة من الخارج</small></a>
+        <a class="dd-egar" href="workers.html?type=egar"><span class="dd-i"><img src="assets/img/cut-monthly.webp" alt="" width="1024" height="1536"></span><b>تأجير شهري</b><small>عقد شهري بالباقة المناسبة</small></a>
+        <a class="dd-transfer" href="workers.html?type=transfer"><span class="dd-i"><img src="assets/img/cut-transfer.webp" alt="" width="1024" height="1536"></span><b>نقل خدمات</b><small>عمالة داخل المملكة</small></a>
+        <a class="dd-s" href="renew.html"><b>تجديد عقد</b><small>لعاملة تعمل لديك</small></a>
+        <a class="dd-s" href="professional.html"><b>عمالة مهنية</b><small>للمنشآت والمؤسسات</small></a>
+        <a class="dd-s" href="by-name.html"><b>خدمة معروفة</b><small>عاملة تعرفها بالاسم</small></a>
+      </div></div></div>
+      <div class="dd" data-for="countries steps faq"><button type="button" aria-expanded="false" aria-controls="dd-q">عن الاستقدام<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button><div class="dd-p" id="dd-q"><div class="dd-l">
+        <a href="#countries"><b>دول الاستقدام</b></a><a href="#steps"><b>خطوات الاستقدام</b></a><a href="musaned.html"><b>منصة مساند</b></a><a href="policies.html"><b>الحقوق والسياسات</b></a><a href="faq.html"><b>الأسئلة الشائعة</b></a>
+      </div></div></div>
+      <a href="about.html" data-for="about">من نحن</a>
+      <a href="contact.html" data-for="contact">تواصل معنا</a>
     </nav>
     <div class="nav-act">
       <span class="lang" lang="en" title="النسخة الإنجليزية قريبًا">EN</span>
+      <a class="enter" href="login.html">تسجيل الدخول</a>
       <a class="call" href="tel:920019563"><bdi>920019563</bdi></a>
     </div>
   </div>
@@ -56,24 +70,24 @@
         <path class="g" d="M876 0V82A58 58 0 0 1 818 140H110A60 60 0 0 0 50 200V600"/>
         <path class="b" d="M50 600V1020A60 60 0 0 0 110 1080H400"/>
       </svg>
-      <form class="finder" id="finder">
+      <form class="finder" id="finder" data-go="workers.html">
         <div class="finder-t"><h2>من تبحث عنه؟</h2><p>حدّد احتياجك واطلب السير الذاتية</p></div>
         <label class="field"><span>المهنة</span><span class="select"><select name="job"><option>عاملة منزلية</option><option>سائق خاص</option><option>عمالة رجالية</option></select></span></label><label class="field"><span>الدولة</span><span class="select"><select name="country"><option>الفلبين</option><option>إثيوبيا</option><option>الهند</option><option>باكستان</option></select></span></label><label class="field"><span>الخبرة</span><span class="select"><select name="exp"><option>أي خبرة</option><option>لديها خبرة سابقة</option><option>بدون خبرة</option></select></span></label>
         <button class="btn" type="submit">اطلب السير</button>
       </form>
       <h2 class="h serv-h" data-in><span class="ln"><span>خدمة لكل بيت،</span></span><span class="ln"><span>وخطوة أقرب إليك</span></span></h2>
       <p class="lead serv-p" data-in>اختر الخدمة التي تحتاجها للتواصل مع فريقنا.</p>
-      <a class="card c1" href="#contact" data-service="استقدام عمالة" data-card>
+      <a class="card c1" href="workers.html?type=estqdam" data-card>
           <span class="card-bg"><svg class="rings" viewBox="0 0 600 700" aria-hidden="true"><path d="M110 700V330.0A90.0 90.0 0 0 1 290 330.0V700"/><path d="M40 700V330.0A160.0 160.0 0 0 1 360 330.0V700"/><path d="M-30 700V330.0A230.0 230.0 0 0 1 430 330.0V700"/><path d="M-100 700V330.0A300.0 300.0 0 0 1 500 330.0V700"/></svg></span>
           <span class="card-clip"><img src="assets/img/cut-recruitment.webp" alt="" loading="lazy" width="1024" height="1536"></span>
           <span class="card-text"><strong>استقدام<br>عمالة</strong><span>حدّد المهنة والدولة واطلب السير الذاتية المناسبة لاحتياجك.</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 18 14"><path d="M17 7H1M7 1L1 7l6 6"/></svg></span>
         </a>
-      <a class="card c2" href="#contact" data-service="تأجير شهري" data-card>
+      <a class="card c2" href="workers.html?type=egar" data-card>
           <span class="card-bg"><svg class="rings" viewBox="0 0 632 328" aria-hidden="true"><path d="M80 328V170.0A70.0 70.0 0 0 1 220 170.0V328"/><path d="M28 328V170.0A122.0 122.0 0 0 1 272 170.0V328"/><path d="M-24 328V170.0A174.0 174.0 0 0 1 324 170.0V328"/><path d="M-76 328V170.0A226.0 226.0 0 0 1 376 170.0V328"/></svg></span>
           <span class="card-clip"><img src="assets/img/cut-monthly.webp" alt="" loading="lazy" width="1024" height="1536"></span>
           <span class="card-text"><strong>تأجير شهري</strong><span>استفسر عن الباقات المتاحة في مدينتك والمدة والتكلفة الشهرية.</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 18 14"><path d="M17 7H1M7 1L1 7l6 6"/></svg></span>
         </a>
-      <a class="card c3" href="#contact" data-service="نقل خدمات" data-card>
+      <a class="card c3" href="workers.html?type=transfer" data-card>
           <span class="card-bg"><svg class="rings" viewBox="0 0 632 328" aria-hidden="true"><path d="M80 328V170.0A70.0 70.0 0 0 1 220 170.0V328"/><path d="M28 328V170.0A122.0 122.0 0 0 1 272 170.0V328"/><path d="M-24 328V170.0A174.0 174.0 0 0 1 324 170.0V328"/><path d="M-76 328V170.0A226.0 226.0 0 0 1 376 170.0V328"/></svg></span>
           <span class="card-clip"><img src="assets/img/cut-transfer.webp" alt="" loading="lazy" width="1024" height="1536"></span>
           <span class="card-text"><strong>نقل خدمات</strong><span>تواصل مع الفريق لمعرفة خطوات نقل الخدمات والمستندات المطلوبة.</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 18 14"><path d="M17 7H1M7 1L1 7l6 6"/></svg></span>
@@ -93,7 +107,7 @@
             <div class="route"><p><small>من</small><b>الفلبين</b></p><svg class="plane" viewBox="0 0 20 18" aria-hidden="true"><path d="M0 9L20 0l-6 9 6 9z"/></svg><p><small>إلى</small><span>السعودية</span></p></div>
             <p class="who">عاملات منزليات وسائقون</p>
             <dl><div><dt>التكلفة</dt><dd><span class="soon">يُضاف لاحقًا</span></dd></div><div><dt>الراتب الشهري</dt><dd><span class="soon">يُضاف لاحقًا</span></dd></div><div><dt>مدة الوصول</dt><dd><span class="soon">يُضاف لاحقًا</span></dd></div></dl>
-            <a class="cta" href="#contact" data-ask="الفلبين">اطلب السير الذاتية</a>
+            <a class="cta" href="workers.html?type=estqdam&amp;nationality_id=174">اطلب السير الذاتية</a>
           </div></div>
         </li>
         <li class="country" style="--x:743" data-country="إثيوبيا">
@@ -103,7 +117,7 @@
             <div class="route"><p><small>من</small><b>إثيوبيا</b></p><svg class="plane" viewBox="0 0 20 18" aria-hidden="true"><path d="M0 9L20 0l-6 9 6 9z"/></svg><p><small>إلى</small><span>السعودية</span></p></div>
             <p class="who">عاملات منزليات وسائقون</p>
             <dl><div><dt>التكلفة</dt><dd><span class="soon">يُضاف لاحقًا</span></dd></div><div><dt>الراتب الشهري</dt><dd><span class="soon">يُضاف لاحقًا</span></dd></div><div><dt>مدة الوصول</dt><dd><span class="soon">يُضاف لاحقًا</span></dd></div></dl>
-            <a class="cta" href="#contact" data-ask="إثيوبيا">اطلب السير الذاتية</a>
+            <a class="cta" href="workers.html?type=estqdam&amp;nationality_id=300">اطلب السير الذاتية</a>
           </div></div>
         </li>
         <li class="country" style="--x:407" data-country="الهند">
@@ -113,7 +127,7 @@
             <div class="route"><p><small>من</small><b>الهند</b></p><svg class="plane" viewBox="0 0 20 18" aria-hidden="true"><path d="M0 9L20 0l-6 9 6 9z"/></svg><p><small>إلى</small><span>السعودية</span></p></div>
             <p class="who">عمالة رجالية</p>
             <dl><div><dt>التكلفة</dt><dd><span class="soon">يُضاف لاحقًا</span></dd></div><div><dt>الراتب الشهري</dt><dd><span class="soon">يُضاف لاحقًا</span></dd></div><div><dt>مدة الوصول</dt><dd><span class="soon">يُضاف لاحقًا</span></dd></div></dl>
-            <a class="cta" href="#contact" data-ask="الهند">اطلب السير الذاتية</a>
+            <a class="cta" href="workers.html?type=estqdam&amp;nationality_id=100">اطلب السير الذاتية</a>
           </div></div>
         </li>
         <li class="country" style="--x:72" data-country="باكستان">
@@ -123,7 +137,7 @@
             <div class="route"><p><small>من</small><b>باكستان</b></p><svg class="plane" viewBox="0 0 20 18" aria-hidden="true"><path d="M0 9L20 0l-6 9 6 9z"/></svg><p><small>إلى</small><span>السعودية</span></p></div>
             <p class="who">عمالة رجالية</p>
             <dl><div><dt>التكلفة</dt><dd><span class="soon">يُضاف لاحقًا</span></dd></div><div><dt>الراتب الشهري</dt><dd><span class="soon">يُضاف لاحقًا</span></dd></div><div><dt>مدة الوصول</dt><dd><span class="soon">يُضاف لاحقًا</span></dd></div></dl>
-            <a class="cta" href="#contact" data-ask="باكستان">اطلب السير الذاتية</a>
+            <a class="cta" href="workers.html?type=estqdam&amp;nationality_id=299">اطلب السير الذاتية</a>
           </div></div>
         </li>
       </ul>
@@ -217,7 +231,7 @@
 <footer class="foot">
   <div class="stage">
     <strong>شركة موسى بن جعفر آل نمر للاستقدام</strong>
-    <nav aria-label="روابط الموقع"><a href="#services">الخدمات</a><a href="#countries">الدول</a><a href="#steps">الخطوات</a><a href="#about">من نحن</a><a href="#faq">الأسئلة</a><a href="#q5">الخصوصية</a></nav>
+    <nav aria-label="روابط الموقع"><a href="workers.html">الخدمات</a><a href="about.html">من نحن</a><a href="musaned.html">مساند</a><a href="policies.html">السياسات</a><a href="faq.html">الأسئلة</a><a href="privacy.html">الخصوصية</a><a href="contact.html">تواصل معنا</a></nav>
     <hr>
     <p class="r">مرخّص من وزارة الموارد البشرية والتنمية الاجتماعية ومنصة مساند</p>
     <p class="l">الرقم الضريبي <bdi>315050425100003</bdi> &nbsp;|&nbsp; العنوان المختصر <bdi>EGGA7010</bdi> &nbsp;|&nbsp; الرقم الإضافي <bdi>4411</bdi></p>
@@ -228,6 +242,7 @@
     </svg>
   </div>
 </footer>
-<script src="js/main.js?v=4"></script>
+<script src="js/nav.js?v=2"></script>
+<script src="js/main.js?v=7"></script>
 </body>
 </html>
