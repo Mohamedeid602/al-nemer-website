@@ -72,6 +72,8 @@
       list.classList.toggle('none', !all.length);
       $('#pages').innerHTML = pages < 2 ? '' : Array.from({ length: pages }, (_, i) => { const u = new URLSearchParams(q); u.set('page', i + 1); return `<a href="?${u}" data-page="${i + 1}"${i + 1 === page ? ' aria-current="page"' : ''}>${i + 1}</a>`; }).join('');
       $('#clear').hidden = !KEYS.some(val);
+      const used = KEYS.filter(val).length, tag = $('.f-open b'); tag.hidden = !used; tag.textContent = used;
+      $('.f-done .btn').textContent = all.length ? `عرض النتائج (${all.length})` : 'لا توجد نتائج';
       watch(list);
     };
     const save = push => {
@@ -86,6 +88,13 @@
     $('#clear').addEventListener('click', () => { KEYS.forEach(k => q.delete(k)); q.delete('page'); fill(); save(); paint(); });
     $('#pages').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); q.set('page', a.dataset.page); save(true); paint(); toList(); });
     addEventListener('popstate', () => { [...q.keys()].forEach(k => q.delete(k)); new URLSearchParams(location.search).forEach((v, k) => q.set(k, v)); fill(); paintHead(); paint(); });
+    /* phones: search options slide up from the bottom */
+    const opener = $('.f-open'), sheet = o => { form.classList.toggle('open', o); opener.setAttribute('aria-expanded', o); document.documentElement.classList.toggle('menu-lock', o); (o ? $('select', form) : opener).focus({ preventScroll: true }); };
+    opener.addEventListener('click', () => sheet(true));
+    $('.f-done .btn').addEventListener('click', () => { sheet(false); toList(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && form.classList.contains('open')) sheet(false); });
+    document.addEventListener('click', e => { if (form.classList.contains('open') && !form.contains(e.target) && !opener.contains(e.target)) { e.preventDefault(); sheet(false); } }, true);
+    matchMedia('(min-width:1080px)').addEventListener('change', () => form.classList.contains('open') && sheet(false));
     fill(); paintHead(true); paint();
   }
 

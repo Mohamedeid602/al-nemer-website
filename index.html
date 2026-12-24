@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1280">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>شركة موسى بن جعفر آل نمر للاستقدام</title>
 <meta name="description" content="نساعدك في اختيار العاملة المنزلية أو السائق المناسب لأسرتك، ونتابع معك إجراءات الاستقدام من مراجعة السير الذاتية حتى الوصول.">
 <meta name="robots" content="noindex">
@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600&family=Readex+Pro:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/mobile.css?v=6">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -20,7 +21,7 @@
 <header class="nav" id="nav">
   <div class="nav-in">
     <a class="logo" href="#home" aria-label="آل نمر للاستقدام، الرئيسية"><img src="assets/logo/mark.svg" alt="" width="112" height="52"></a>
-    <nav aria-label="القائمة الرئيسية">
+    <nav aria-label="القائمة الرئيسية" id="menu">
       <a href="#home" data-for="home">الرئيسية</a>
       <div class="dd" data-for="services"><button type="button" aria-expanded="false" aria-controls="dd-p">خدماتنا<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button><div class="dd-p" id="dd-p"><div class="dd-g">
         <a class="dd-estqdam" href="workers.html?type=estqdam"><span class="dd-i"><img src="assets/img/cut-recruitment.webp" alt="" width="1024" height="1536"></span><b>استقدام عمالة</b><small>اختر السيرة من الخارج</small></a>
@@ -35,11 +36,13 @@
       </div></div></div>
       <a href="about.html" data-for="about">من نحن</a>
       <a href="contact.html" data-for="contact">تواصل معنا</a>
+      <a class="m-in" href="login.html">تسجيل الدخول</a>
     </nav>
     <div class="nav-act">
       <span class="lang" lang="en" title="النسخة الإنجليزية قريبًا">EN</span>
       <a class="enter" href="login.html">تسجيل الدخول</a>
       <a class="call" href="tel:920019563"><bdi>920019563</bdi></a>
+      <button class="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
     </div>
   </div>
 </header>
@@ -47,14 +50,16 @@
 <main id="main">
   <section class="hero" id="home" data-spy>
     <div class="stage">
+      <div class="art">
       <svg class="line" viewBox="0 0 1440 860" data-draw="load" data-dur="2300" aria-hidden="true">
         <path class="b" stroke-linecap="round" d="M72 727V498A118 118 0 0 1 308 498V706A24 24 0 0 0 356 706V418A118 118 0 0 1 474 300"/>
         <path class="g" d="M474 300A118 118 0 0 1 592 418V706A24 24 0 0 0 640 706V318A118 118 0 0 1 876 318V861"/>
       </svg>
       <span class="hero-dot" aria-hidden="true"></span>
       <figure class="arch a1"><div><img src="assets/img/hero-driver.webp" alt="سائق خاص يقف بجانب السيارة" fetchpriority="high"></div><figcaption>سائق خاص</figcaption></figure>
-      <figure class="arch a2"><div><img src="assets/img/hero-ethiopia.webp" alt="عاملة منزلية من إثيوبيا تصبّ القهوة العربية" fetchpriority="high"></div><figcaption>عاملة منزلية · إثيوبيا</figcaption></figure>
-      <figure class="arch a3"><div><img src="assets/img/hero-filipina.webp" alt="عاملة منزلية من الفلبين ترتّب المناشف" fetchpriority="high"></div><figcaption>عاملة منزلية · الفلبين</figcaption></figure>
+      <figure class="arch a2"><div><img src="assets/img/hero-ethiopia.webp" alt="عاملة منزلية من إثيوبيا تصبّ القهوة العربية" fetchpriority="high"></div><figcaption>عاملة منزلية<i> · </i>إثيوبيا</figcaption></figure>
+      <figure class="arch a3"><div><img src="assets/img/hero-filipina.webp" alt="عاملة منزلية من الفلبين ترتّب المناشف" fetchpriority="high"></div><figcaption>عاملة منزلية<i> · </i>الفلبين</figcaption></figure>
+      </div>
       <div class="hero-text">
         <h1><span class="ln"><span>من أول خطوة</span></span><span class="ln"><span>حتى باب بيتك</span></span></h1>
         <p class="up">نساعدك في اختيار العاملة المنزلية أو السائق المناسب لأسرتك، ونتابع معك إجراءات الاستقدام من مراجعة السير الذاتية حتى الوصول.</p>
@@ -153,7 +158,8 @@
     <div class="stage">
       <h2 data-in><span class="ln"><span>خطوات الاستقدام</span></span></h2>
       <p class="sub" data-in>ثلاثة أشياء تختصر رحلة الاستقدام من أولها إلى باب بيتك.</p>
-      <svg class="line" viewBox="0 0 1440 1280" data-draw="scrub" aria-hidden="true"><path class="g" transform="translate(0 400)" d="M1950 360C1810 360 1830 0 1710 0S1590 360 1470 360C1330 360 1350 0 1230 0S1110 360 990 360C850 360 870 0 750 0S630 360 510 360C370 360 390 0 270 0S150 360 30 360C-110 360 -90 0 -210 0S-330 360 -450 360C-590 360 -570 0 -690 0S-810 360 -930 360"/></svg>
+      <div class="track">
+      <div class="trail"><svg class="line" viewBox="0 0 1440 1280" data-draw="scrub" aria-hidden="true"><path class="g" transform="translate(0 400)" d="M1950 360C1810 360 1830 0 1710 0S1590 360 1470 360C1330 360 1350 0 1230 0S1110 360 990 360C850 360 870 0 750 0S630 360 510 360C370 360 390 0 270 0S150 360 30 360C-110 360 -90 0 -210 0S-330 360 -450 360C-590 360 -570 0 -690 0S-810 360 -930 360"/></svg></div>
       <ol>
         <li style="--x:1028">
           <div class="obj passport" data-obj="0"><div class="tilt">
@@ -173,6 +179,7 @@
           <h3><b>٣</b>العقد والوصول</h3><p>راجع الراتب والتكاليف ومدة الوصول وشروط الإلغاء في العقد، ثم تابع طلبك مع الفريق.</p>
         </li>
       </ol>
+      </div>
       <a class="btn" href="#contact">ابدأ طلبك</a>
     </div>
   </section>
@@ -181,12 +188,14 @@
     <div class="stage">
       <h2 class="h" data-in><span class="ln"><span>من الشرقية</span></span><span class="ln"><span>إلى بيوت المملكة</span></span></h2>
       <p class="lead" data-in>نخدم الأسر في المملكة العربية السعودية من مقرنا في المنطقة الشرقية. نراجع معك المهام المطلوبة والخبرة التي تفضّلها، ونوضح لك تكلفة الاستقدام والمدة المتوقعة قبل التعاقد.</p>
+      <div class="art">
       <div class="wins"><div class="win" style="--x:246;--y:400;--h:740"><img src="assets/img/office.webp" alt="" loading="lazy" style="--ix:-171;--iy:-110"></div><div class="win" style="--x:500;--y:400;--h:740"><img src="assets/img/office.webp" alt="" loading="lazy" style="--ix:-425;--iy:-110"></div><div class="win" style="--x:750;--y:400;--h:740"><img src="assets/img/office.webp" alt="" loading="lazy" style="--ix:-675;--iy:-110"></div><div class="win" style="--x:1031;--y:300;--h:840"><img src="assets/img/office.webp" alt="" loading="lazy" style="--ix:-956;--iy:-10"></div></div>
       <svg class="line" viewBox="0 0 1440 1310" data-draw="in" data-par data-dur="1500" aria-hidden="true">
         <path class="g" transform="translate(1031 300)" d="M204 880V102A102 102 0 0 0 0 102V880"/><path class="g" transform="translate(750 400)" d="M204 780V102A102 102 0 0 0 0 102V780"/><path class="b" transform="translate(500 400)" d="M204 780V102A102 102 0 0 0 0 102V780"/><path class="b" transform="translate(246 400)" d="M204 780V102A102 102 0 0 0 0 102V780"/>
       </svg>
       <span class="about-dot" aria-hidden="true"></span>
       <div class="team"><img src="assets/img/team.webp" alt="أربعة من فريق المكتب" loading="lazy"></div>
+      </div>
     </div>
     <div class="band"><div class="stage">
       <a class="plate" style="--x:1154" href="https://www.hrsd.gov.sa/" target="_blank" rel="noopener"><img src="assets/logo/hrsd.svg" alt="وزارة الموارد البشرية والتنمية الاجتماعية" style="width:15.7rem"></a>
@@ -242,7 +251,7 @@
     </svg>
   </div>
 </footer>
-<script src="js/nav.js?v=2"></script>
-<script src="js/main.js?v=7"></script>
+<script src="js/nav.js?v=3"></script>
+<script src="js/main.js?v=9"></script>
 </body>
 </html>

@@ -66,7 +66,7 @@
   };
   const show = el => el.classList.add('in');
   $$('.country').forEach((c, i) => c.style.setProperty('--i', i));
-  see($$('[data-in],[data-card],.steps li,.qs'), show, { rootMargin: '0px 0px -14% 0px' });
+  see($$('[data-in],[data-card],.steps li,.qs'), show, { rootMargin: matchMedia('(max-width:1079px)').matches ? '0px 0px -3% 0px' : '0px 0px -14% 0px' });
 
   see($$('[data-door]'), show, { threshold: .4 });
 
@@ -87,6 +87,7 @@
   const spies = $$('[data-spy]'), links = $$('.nav nav>a'), menus = $$('.dd');
   let lastY = scrollY, busy = false, mx = 0, my = 0, cx = 0, cy = 0;
 
+  const phone = matchMedia('(max-width:1079px)');
   const frame = () => {
     const vh = innerHeight, y = scrollY;
     let moving = false;
@@ -105,7 +106,7 @@
       scrub.forEach(l => {
         const r = l.svg.getBoundingClientRect();
         const wave = l.svg.closest('.steps'), { from, span } = l.svg.dataset;
-        const goal = from ? clamp((vh * from - r.top) / (vh * span)) : wave ? clamp((vh * .7 - r.top - r.height * .2) / (r.height * .5)) : clamp((vh * .82 - r.top) / (r.height * .92));
+        const goal = from ? clamp((vh * from - r.top) / (vh * span)) : wave && phone.matches ? clamp((vh * .85 - r.top + r.height * .354) / (r.height * 2)) : wave ? clamp((vh * .7 - r.top - r.height * .2) / (r.height * .5)) : clamp((vh * .82 - r.top) / (r.height * .92));
         l.now += (goal - l.now) * .14;
         if (Math.abs(goal - l.now) > .0008) moving = true; else l.now = goal;
         draw(l, l.now);

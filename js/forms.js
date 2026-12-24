@@ -49,6 +49,8 @@
         a.classList.toggle('full', full && done > 0);
         $('span', a).textContent = full ? 'مكتمل' : need.length ? `${done} من ${all.length}` : done ? `${done} من ${all.length}` : 'اختياري';
       });
+      const must = fields(form).filter(f => f.hasAttribute('data-req')), ok = must.filter(f => f.value.trim() && !fault(f)).length;
+      $('.tk-h').style.setProperty('--p', ok / must.length); $('.tk-m').textContent = ok === must.length ? 'اكتملت الحقول المطلوبة' : `اكتمل ${ok} من ${must.length}`;
     };
     files.forEach(f => {
       const box = f.closest('.up-f'), hint = $('small', box), idle = hint.textContent, face = f.name === 'worker_personal_photo' && $('.tk-face');
@@ -126,7 +128,7 @@
   const toc = $$('.fqs aside a');
   if (toc.length) {
     const spots = toc.map(a => $(a.hash));
-    const at = () => { let k = 0; spots.forEach((s, i) => { if (!s.hidden && s.getBoundingClientRect().top < innerHeight * .4) k = i; }); if (scrollY + innerHeight > $('.fqs').getBoundingClientRect().bottom + scrollY + 40) k = Math.max(k, spots.length - 1); toc.forEach((a, i) => { a.classList.toggle('at', i === k); i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); };
+    const at = () => { let k = 0; spots.forEach((s, i) => { if (!s.hidden && s.getBoundingClientRect().top < innerHeight * .4) k = i; }); if (scrollY + innerHeight > $('.fqs').getBoundingClientRect().bottom + scrollY + 40) k = Math.max(k, spots.length - 1); const row = toc[0].parentNode; if (k !== row.k) { row.k = k; if (row.scrollWidth > row.clientWidth + 2) { const x = toc[k].getBoundingClientRect(), y = row.getBoundingClientRect(); row.scrollBy({ left: x.left + x.width / 2 - y.left - y.width / 2, behavior: 'smooth' }); } } toc.forEach((a, i) => { a.classList.toggle('at', i === k); i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); };
     addEventListener('scroll', at, { passive: true }); at();
   }
 })();

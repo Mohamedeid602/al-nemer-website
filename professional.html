@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1280">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>عمالة مهنية | آل نمر للاستقدام</title>
 <meta name="description" content="طلب عمالة مهنية للمنشآت والمؤسسات.">
 <meta name="robots" content="noindex">
@@ -13,7 +13,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600&family=Readex+Pro:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/style.css?v=6">
 <link rel="stylesheet" href="css/pages.css?v=5">
-<link rel="stylesheet" href="css/more.css?v=1">
+<link rel="stylesheet" href="css/more.css?v=2">
+<link rel="stylesheet" href="css/mobile.css?v=6">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="in-page">
@@ -22,7 +23,7 @@
 <header class="nav solid" id="nav">
   <div class="nav-in">
     <a class="logo" href="index.html#home" aria-label="آل نمر للاستقدام، الرئيسية"><img src="assets/logo/mark.svg" alt="" width="112" height="52"></a>
-    <nav aria-label="القائمة الرئيسية">
+    <nav aria-label="القائمة الرئيسية" id="menu">
       <a href="index.html#home">الرئيسية</a>
       <div class="dd on" data-for="services"><button type="button" aria-expanded="false" aria-controls="dd-p">خدماتنا<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button><div class="dd-p" id="dd-p"><div class="dd-g">
         <a class="dd-estqdam" href="workers.html?type=estqdam"><span class="dd-i"><img src="assets/img/cut-recruitment.webp" alt="" width="1024" height="1536"></span><b>استقدام عمالة</b><small>اختر السيرة من الخارج</small></a>
@@ -37,18 +38,20 @@
       </div></div></div>
       <a href="about.html" data-for="about">من نحن</a>
       <a href="contact.html" data-for="contact">تواصل معنا</a>
+      <a class="m-in" href="login.html">تسجيل الدخول</a>
     </nav>
     <div class="nav-act">
       <span class="lang" lang="en" title="النسخة الإنجليزية قريبًا">EN</span>
       <a class="enter" href="login.html">تسجيل الدخول</a>
       <a class="call" href="tel:920019563"><bdi>920019563</bdi></a>
+      <button class="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
     </div>
   </div>
 </header>
 
 <main id="main">
   <section class="phead play" id="head" data-type="pro"><div class="wrap">
-    <div class="aw " style="--x:107;--y:217;--w:166;--h:260;--iw:560;--ix:-203;--iy:-8;--c:#BFE0F3;--d:.6s"><img src="assets/img/cut-transfer.webp" alt=""></div><div class="aw " style="--x:307;--y:137;--w:166;--h:340;--iw:240;--ix:-37;--iy:46;--c:var(--green);--d:.4s"><img src="assets/img/bust-india.webp" alt=""></div><div class="aw " style="--x:507;--y:57;--w:166;--h:420;--iw:290;--ix:-62;--iy:66;--c:#fff;--d:.2s"><img src="assets/img/bust-pakistan.webp" alt=""></div><svg class="line" viewBox="0 0 1440 460" data-draw="in" data-par data-dur="1300" aria-hidden="true"><path class="l" style="stroke:#0ED384" d="M90 480V300A100 100 0 0 1 290 300V480"/><path class="l" style="stroke:#fff" d="M290 480V220A100 100 0 0 1 490 220V480"/><path class="l" style="stroke:#0ED384" d="M490 480V140A100 100 0 0 1 690 140V480"/></svg><span class="ph-dot" aria-hidden="true" style="left:38.6rem;top:3.4rem"></span>
+    <div class="art"><div class="aw " style="--x:107;--y:217;--w:166;--h:260;--iw:560;--ix:-203;--iy:-8;--c:#BFE0F3;--d:.6s"><img src="assets/img/cut-transfer.webp" alt=""></div><div class="aw " style="--x:307;--y:137;--w:166;--h:340;--iw:240;--ix:-37;--iy:46;--c:var(--green);--d:.4s"><img src="assets/img/bust-india.webp" alt=""></div><div class="aw " style="--x:507;--y:57;--w:166;--h:420;--iw:290;--ix:-62;--iy:66;--c:#fff;--d:.2s"><img src="assets/img/bust-pakistan.webp" alt=""></div><svg class="line" viewBox="0 0 1440 460" data-draw="in" data-par data-dur="1300" aria-hidden="true"><path class="l" style="stroke:#0ED384" d="M90 480V300A100 100 0 0 1 290 300V480"/><path class="l" style="stroke:#fff" d="M290 480V220A100 100 0 0 1 490 220V480"/><path class="l" style="stroke:#0ED384" d="M490 480V140A100 100 0 0 1 690 140V480"/></svg><span class="ph-dot" aria-hidden="true" style="left:38.6rem;top:3.4rem"></span></div>
     <p class="crumb"><a href="index.html">الرئيسية</a><span aria-hidden="true">/</span><span>خدماتنا</span><span aria-hidden="true">/</span><b>عمالة مهنية</b></p>
     <h1><span class="ln"><span>عمالة مهنية</span></span><span class="ln"><span>لمنشأتك</span></span></h1><p class="ph-p">حدّد المهنة والعدد ورقم التأشيرة، ونتابع معك من مراجعة الطلب حتى استلام العمالة.</p>
   </div></section>
@@ -62,7 +65,7 @@
       <div class="fdone" tabindex="-1" hidden><div class="ok"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 100V62A28 28 0 0 1 78 62V100"/><circle cx="50" cy="11" r="10"/></svg><h3>اكتملت بيانات الطلب</h3><p>هذا نموذج أولي، لذلك لم يُرسل الطلب ولم تُحفظ بياناتك أو ملفاتك.</p><button class="btn ghost" type="button" data-again>طلب جديد</button></div></div>
     </div>
     <aside aria-label="ملخص الطلب"><div class="tk"><div class="tk-in">
-      <p class="tk-h" style="--c:var(--blue)"><span>عمالة مهنية</span><svg viewBox="0 0 60 84" aria-hidden="true"><path d="M10 84V54a20 20 0 0 1 40 0v30"/><circle cx="30" cy="11" r="11"/></svg></p>
+      <p class="tk-h" style="--c:var(--blue)"><span>عمالة مهنية</span><span class="tk-m"></span><svg viewBox="0 0 60 84" aria-hidden="true"><path d="M10 84V54a20 20 0 0 1 40 0v30"/><circle cx="30" cy="11" r="11"/></svg></p>
       <div class="tk-b"><p class="tk-n empty" data-live="facility_name" data-empty="اسم المنشأة">اسم المنشأة</p><div class="crew" aria-hidden="true"></div><dl><div><dt>العدد</dt><dd class="empty" data-live="number_of_workers_required" data-empty="لم يُحدّد">لم يُحدّد</dd></div><div><dt>المهنة</dt><dd class="empty" data-live="job_title_id" data-empty="لم تُحدّد">لم تُحدّد</dd></div><div><dt>رقم التأشيرة</dt><dd class="empty" data-live="visa_number" data-empty="لم يُكتب بعد">لم يُكتب بعد</dd></div></dl></div>
       <div class="tk-s"><a href="#firm">بيانات المنشأة<span></span></a><a href="#need">العمالة المطلوبة<span></span></a></div>
     </div><p class="tk-c">استخدم رقم تواصل فعّالًا حتى لا يتأخر التنسيق بعد المراجعة.<br>للمساعدة اتصل على <a href="tel:920019563"><bdi>920019563</bdi></a></p></div></aside>
@@ -83,8 +86,8 @@
     </svg>
   </div>
 </footer>
-<script src="js/nav.js?v=2"></script>
-<script src="js/pages.js?v=4"></script>
-<script src="js/forms.js?v=1"></script>
+<script src="js/nav.js?v=3"></script>
+<script src="js/pages.js?v=5"></script>
+<script src="js/forms.js?v=3"></script>
 </body>
 </html>

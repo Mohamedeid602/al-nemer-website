@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1280">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>السيرة الذاتية | آل نمر للاستقدام</title>
 <meta name="description" content="تفاصيل السيرة الذاتية والتكاليف وخطوات الحجز.">
 <meta name="robots" content="noindex">
@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600&family=Readex+Pro:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/style.css?v=6">
 <link rel="stylesheet" href="css/pages.css?v=5">
+<link rel="stylesheet" href="css/mobile.css?v=6">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="in-page">
@@ -21,7 +22,7 @@
 <header class="nav solid" id="nav">
   <div class="nav-in">
     <a class="logo" href="index.html#home" aria-label="آل نمر للاستقدام، الرئيسية"><img src="assets/logo/mark.svg" alt="" width="112" height="52"></a>
-    <nav aria-label="القائمة الرئيسية">
+    <nav aria-label="القائمة الرئيسية" id="menu">
       <a href="index.html#home">الرئيسية</a>
       <div class="dd on" data-for="services"><button type="button" aria-expanded="false" aria-controls="dd-p">خدماتنا<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button><div class="dd-p" id="dd-p"><div class="dd-g">
         <a class="dd-estqdam" href="workers.html?type=estqdam"><span class="dd-i"><img src="assets/img/cut-recruitment.webp" alt="" width="1024" height="1536"></span><b>استقدام عمالة</b><small>اختر السيرة من الخارج</small></a>
@@ -36,19 +37,21 @@
       </div></div></div>
       <a href="about.html" data-for="about">من نحن</a>
       <a href="contact.html" data-for="contact">تواصل معنا</a>
+      <a class="m-in" href="login.html">تسجيل الدخول</a>
     </nav>
     <div class="nav-act">
       <span class="lang" lang="en" title="النسخة الإنجليزية قريبًا">EN</span>
       <a class="enter" href="login.html">تسجيل الدخول</a>
       <a class="call" href="tel:920019563"><bdi>920019563</bdi></a>
+      <button class="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
     </div>
   </div>
 </header>
 
 <main id="main">
   <section class="pf" id="profile"><div class="wrap">
-    <svg class="pf-line" viewBox="0 0 580 690" data-draw data-dur="1500" aria-hidden="true"><path class="g" d="M57 707V320A213 213 0 0 1 270 107"/><path class="b" d="M270 107A213 213 0 0 1 483 320V707"/></svg>
-    <div class="pf-pic"></div><span class="pf-dot" aria-hidden="true"></span>
+    <div class="art"><svg class="pf-line" viewBox="0 0 580 690" data-draw data-dur="1500" aria-hidden="true"><path class="g" d="M57 707V320A213 213 0 0 1 270 107"/><path class="b" d="M270 107A213 213 0 0 1 483 320V707"/></svg>
+    <div class="pf-pic"></div><span class="pf-dot" aria-hidden="true"></span></div>
     <p class="crumb"><a href="index.html">الرئيسية</a><span aria-hidden="true">/</span><a id="back" href="workers.html" data-f="type"></a><span aria-hidden="true">/</span><b data-f="cv"></b></p>
     <div class="pf-t">
       <h1><span class="ln"><span data-f="name"></span></span></h1>
@@ -105,8 +108,8 @@
     </svg>
   </div>
 </footer>
-<script src="js/nav.js?v=2"></script>
+<script src="js/nav.js?v=3"></script>
 <script src="js/workers.js?v=1"></script>
-<script src="js/pages.js?v=4"></script>
+<script src="js/pages.js?v=5"></script>
 </body>
 </html>

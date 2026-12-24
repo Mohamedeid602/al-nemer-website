@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1280">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>من نحن | آل نمر للاستقدام</title>
 <meta name="description" content="شركة موسى بن جعفر آل نمر للاستقدام، من المنطقة الشرقية إلى بيوت المملكة.">
 <meta name="robots" content="noindex">
@@ -13,7 +13,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600&family=Readex+Pro:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/style.css?v=6">
 <link rel="stylesheet" href="css/pages.css?v=5">
-<link rel="stylesheet" href="css/more.css?v=1">
+<link rel="stylesheet" href="css/more.css?v=2">
+<link rel="stylesheet" href="css/mobile.css?v=6">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="in-page">
@@ -22,7 +23,7 @@
 <header class="nav solid" id="nav">
   <div class="nav-in">
     <a class="logo" href="index.html#home" aria-label="آل نمر للاستقدام، الرئيسية"><img src="assets/logo/mark.svg" alt="" width="112" height="52"></a>
-    <nav aria-label="القائمة الرئيسية">
+    <nav aria-label="القائمة الرئيسية" id="menu">
       <a href="index.html#home">الرئيسية</a>
       <div class="dd" data-for="services"><button type="button" aria-expanded="false" aria-controls="dd-p">خدماتنا<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button><div class="dd-p" id="dd-p"><div class="dd-g">
         <a class="dd-estqdam" href="workers.html?type=estqdam"><span class="dd-i"><img src="assets/img/cut-recruitment.webp" alt="" width="1024" height="1536"></span><b>استقدام عمالة</b><small>اختر السيرة من الخارج</small></a>
@@ -37,19 +38,21 @@
       </div></div></div>
       <a href="about.html" class="on" data-for="about">من نحن</a>
       <a href="contact.html" data-for="contact">تواصل معنا</a>
+      <a class="m-in" href="login.html">تسجيل الدخول</a>
     </nav>
     <div class="nav-act">
       <span class="lang" lang="en" title="النسخة الإنجليزية قريبًا">EN</span>
       <a class="enter" href="login.html">تسجيل الدخول</a>
       <a class="call" href="tel:920019563"><bdi>920019563</bdi></a>
+      <button class="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
     </div>
   </div>
 </header>
 
 <main id="main">
   <section class="ab phead play" id="head" data-type="sky"><div class="wrap">
-    <svg class="line" viewBox="0 0 1440 760" data-draw="in" data-dur="1700" aria-hidden="true"><path class="b" d="M180 780V430A330 330 0 0 1 510 100"/><path class="g" d="M510 100A330 330 0 0 1 840 430V780"/></svg><div class="aw" style="--x:197;--y:117;--w:626;--h:660;--iw:1240;--ix:-430;--iy:0;--c:#fff"><img src="assets/img/office.webp" alt=""></div>
-    <img class="crowd" src="assets/img/team.webp" alt="أربعة من فريق المكتب"><span class="ph-dot" aria-hidden="true" style="left:86rem;top:11rem"></span>
+    <div class="art"><svg class="line" viewBox="0 0 1440 760" data-draw="in" data-dur="1700" aria-hidden="true"><path class="b" d="M180 780V430A330 330 0 0 1 510 100"/><path class="g" d="M510 100A330 330 0 0 1 840 430V780"/></svg><div class="aw" style="--x:197;--y:117;--w:626;--h:660;--iw:1240;--ix:-430;--iy:0;--c:#fff"><img src="assets/img/office.webp" alt=""></div>
+    <img class="crowd" src="assets/img/team.webp" alt="أربعة من فريق المكتب"><span class="ph-dot" aria-hidden="true" style="left:86rem;top:11rem"></span></div>
     <p class="crumb"><a href="index.html">الرئيسية</a><span aria-hidden="true">/</span><b>من نحن</b></p>
     <h1><span class="ln"><span>فريق يعرف</span></span><span class="ln"><span>بيوتكم</span></span></h1><p class="ph-p">شركة موسى بن جعفر آل نمر للاستقدام. نخدم الأسر في المملكة العربية السعودية من مقرنا في المنطقة الشرقية.</p>
   </div></section>
@@ -82,8 +85,8 @@
     </svg>
   </div>
 </footer>
-<script src="js/nav.js?v=2"></script>
-<script src="js/pages.js?v=4"></script>
-<script src="js/forms.js?v=1"></script>
+<script src="js/nav.js?v=3"></script>
+<script src="js/pages.js?v=5"></script>
+<script src="js/forms.js?v=3"></script>
 </body>
 </html>
