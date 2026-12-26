@@ -237,3 +237,4 @@ body{--m:4rem}
 .book .dlg-b{padding-block:1rem}.book .dlg-f{padding-block:.8rem}.book .dlg-f .btn,.f-done .btn{height:4.4rem}
 .filters{max-height:94dvh;padding-top:1.6rem}.f-done{padding-block:.8rem}
 }
+@media (max-width:679px){.l .sep{display:none}.l .sa{display:block}}
